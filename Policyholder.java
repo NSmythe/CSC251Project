@@ -3,16 +3,22 @@ public class Policyholder {
     private String firstName;
     private String lastName;
     private int age;
-    private String smokingStatus;  
+    private String smokingStatus;     // "smoker" or "non-smoker"
     private double heightInInches;
     private double weightInPounds;
+
+    // ----- CONSTRUCTORS -----
 
     public Policyholder() {
         this("", "", 0, "non-smoker", 0.0, 0.0);
     }
 
-    public Policyholder(String firstName, String lastName, int age,
-                        String smokingStatus, double heightInInches, double weightInPounds) {
+    public Policyholder(String firstName,
+                        String lastName,
+                        int age,
+                        String smokingStatus,
+                        double heightInInches,
+                        double weightInPounds) {
 
         this.firstName = firstName;
         this.lastName = lastName;
@@ -23,6 +29,7 @@ public class Policyholder {
     }
 
     // ----- GETTERS -----
+
     public String getFirstName() {
         return firstName;
     }
@@ -30,7 +37,6 @@ public class Policyholder {
     public String getLastName() {
         return lastName;
     }
-    
 
     public int getAge() {
         return age;
@@ -49,14 +55,17 @@ public class Policyholder {
     }
 
     // ----- BMI -----
+
     public double getBMI() {
         if (heightInInches == 0) {
             return 0.0;
         }
-        return (weightInPounds * 703) / (heightInInches * heightInInches);
+        return (weightInPounds * 703)
+                / (heightInInches * heightInInches);
     }
 
     // ----- toString -----
+
     @Override
     public String toString() {
         return String.format(
@@ -67,8 +76,12 @@ public class Policyholder {
                 "Policyholder's Height: %.1f inches%n" +
                 "Policyholder's Weight: %.1f pounds%n" +
                 "Policyholder's BMI: %.2f%n",
-                firstName, lastName, age, smokingStatus,
-                heightInInches, weightInPounds, getBMI());
+                firstName,
+                lastName,
+                age,
+                smokingStatus,
+                heightInInches,
+                weightInPounds,
+                getBMI());
     }
 }
-
