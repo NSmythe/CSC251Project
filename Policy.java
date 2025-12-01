@@ -4,7 +4,7 @@ public class Policy {
     private String providerName;
     private Policyholder policyholder;
 
-
+    // static field to track how many Policy objects are created
     private static int policyCount = 0;
 
     public Policy(int policyNumber, String providerName, Policyholder policyholder) {
