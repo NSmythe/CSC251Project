@@ -4,6 +4,7 @@ public class Policy {
     private String providerName;
     private Policyholder policyholder;
 
+
     private static int policyCount = 0;
 
     public Policy(int policyNumber, String providerName, Policyholder policyholder) {
