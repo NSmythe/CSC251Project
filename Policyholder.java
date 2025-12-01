@@ -1,77 +1,33 @@
-/**
- * This class represents a policyholder and stores information
- * such as name, age, smoking status, height, and weight.
- */
-public class Policyholder {
-
+public class PolicyHolder {
     private String firstName;
     private String lastName;
     private int age;
-    private String smokingStatus; 
-    private double height; 
-    private double weight; 
+    private String smokingStatus;
+    private double heightInInches;
+    private double weightInPounds;
 
-    /**
-     * Constructs a Policyholder object.
-     *
-     * @param firstName the first name of the policyholder
-     * @param lastName the last name of the policyholder
-     * @param age the age of the policyholder
-     * @param smokingStatus the smoking status ("smoker" or "non-smoker")
-     * @param height the height in inches
-     * @param weight the weight in pounds
-     */
-    public Policyholder(String firstName, String lastName, int age,
-                        String smokingStatus, double height, double weight) {
+    public PolicyHolder() {
+        this("", "", 0, "non-smoker", 0.0, 0.0);
+    }
+
+    public PolicyHolder(String firstName, String lastName, int age,
+                        String smokingStatus, double heightInInches, double weightInPounds) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.age = age;
         this.smokingStatus = smokingStatus;
-        this.height = height;
-        this.weight = weight;
+        this.heightInInches = heightInInches;
+        this.weightInPounds = weightInPounds;
     }
 
-    /**
-     * Gets the policyholder's first name.
-     * @return the first name
-     */
-    public String getFirstName() { return firstName; }
-
-    /**
-     * Gets the policyholder's last name.
-     * @return the last name
-     */
-    public String getLastName() { return lastName; }
-
-    /**
-     * Gets the age of the policyholder.
-     * @return the age
-     */
-    public int getAge() { return age; }
-
-    /**
-     * Gets the smoking status.
-     * @return "smoker" or "non-smoker"
-     */
-    public String getSmokingStatus() { return smokingStatus; }
-
-    /**
-     * Gets the height in inches.
-     * @return the height
-     */
-    public double getHeight() { return height; }
-
-    /**
-     * Gets the weight in pounds.
-     * @return the weight
-     */
-    public double getWeight() { return weight; }
-
-    /**
-     * Calculates the BMI of the policyholder.
-     * @return BMI value
-     */
     public double getBMI() {
-        return (weight * 703) / (height * height);
+        return (weightInPounds * 703) / (heightInInches * heightInInches);
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "Policyholder's First Name: %s%nPolicyholder's Last Name: %s%nPolicyholder's Age: %d%nPolicyholder's Smoking Status (Y/N): %s%nPolicyholder's Height: %.1f inches%nPolicyholder's Weight: %.1f pounds%nPolicyholder's BMI: %.2f%n",
+                firstName, lastName, age, smokingStatus, heightInInches, weightInPounds, getBMI());
     }
 }
